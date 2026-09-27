@@ -1,9 +1,9 @@
 from django.contrib import admin
-from django.urls import path
+from django.urls import path,include
 from . import view
 from .view import TaskViewSet
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('listTask/',TaskViewSet.as_view({'get': 'list','post':'create'}))
+    path('api',include('ToDo.Task.urls'))
 ]
