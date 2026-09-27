@@ -57,7 +57,7 @@ ROOT_URLCONF = 'ToDo.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [BASE_DIR / 'templates', BASE_DIR / 'ToDo' / 'templates'],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
