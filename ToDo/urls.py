@@ -5,5 +5,5 @@ from .view import TaskViewSet
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('listTask/',TaskViewSet.as_view({'get': 'list'}))
+    path('listTask/',TaskViewSet.as_view({'get': 'list','post':'create'}))
 ]
