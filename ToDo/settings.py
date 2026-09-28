@@ -7,8 +7,11 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-USER= os.environ.get('USER')
-PWD = os.environ.get('PASSWORD')
+USER= os.environ.get('POSTGRES_USER')
+PWD = os.environ.get('POSTGRES_PASSWORD')
+PORT = os.environ.get('POSTGRES_PORT')
+HOST = os.environ.get('POSTGRES_HOST')
+NAME = os.environ.get('POSTGRES_NAME')
 
 
 
@@ -78,13 +81,14 @@ WSGI_APPLICATION = 'ToDo.wsgi.application'
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.postgresql",
-        "NAME": "ToDoApp",
+        "NAME": NAME,
         "USER": USER,       
         "PASSWORD": PWD,
-        "HOST": "localhost",
-        "PORT": "5432",
+        "HOST": HOST,
+        "PORT": PORT,
     }
 }
+
 
 
 # Password validation
