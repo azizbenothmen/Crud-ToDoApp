@@ -6,6 +6,9 @@ from rest_framework import viewsets, status
 from rest_framework.response import Response
 from rest_framework.decorators import api_view
 from .models import task
+import logging
+
+logger = logging.getLogger(__name__)
 
 
 def home_view(request):
@@ -20,15 +23,37 @@ class TaskViewSet(viewsets.ViewSet):
         return Response(serializer.data)
     
     def create(self, request):
-        name = request.data.get('nameTask', '').strip()
-        if not name:
-            return Response({'error': 'Task name is required'}, status=status.HTTP_400_BAD_REQUEST)
-        descript = request.data.get('description', '')
-        statusTask = request.data.get('status', 'Pending')
-        Thetask = task(nameTask=name, description=descript, status=statusTask)
-        Thetask.save()
-        serializer = TaskSerializer(Thetask)
-        return Response(serializer.data, status=status.HTTP_201_CREATED)
+        try:
+            logger.debug("create() called with data: %s", request.data)
+
+            name = request.data.get('nameTask', '').strip()
+            if not name:
+                logger.warning("Task name is required")
+                return Response(
+                    {'error': 'Task name is required'},
+                    status=status.HTTP_400_BAD_REQUEST,
+                )
+
+            description = request.data.get('description', '')
+            task_status = request.data.get('status', 'Pending')
+            #1
+            result = 1 / 0
+            #2
+            new_task = task.objects.create(
+                nameTask=name,
+                description=description,
+                oooo=ooooo,
+            )
+            serializer = TaskSerializer(new_task)
+            logger.info("Task created: %s", new_task.pk)
+            return Response(serializer.data, status=status.HTTP_201_CREATED)
+
+        except Exception:
+            logger.exception("Failed to create task")
+            return Response(
+                {'error': 'Internal server error'},
+                status=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            )
 
     def updateTask(self, request, id):
         try:
