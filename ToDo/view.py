@@ -36,13 +36,11 @@ class TaskViewSet(viewsets.ViewSet):
 
             description = request.data.get('description', '')
             task_status = request.data.get('status', 'Pending')
-            #1
-            result = 1 / 0
             #2
             new_task = task.objects.create(
                 nameTask=name,
                 description=description,
-                oooo=ooooo,
+                iiiii=iiiii,
             )
             serializer = TaskSerializer(new_task)
             logger.info("Task created: %s", new_task.pk)
@@ -54,23 +52,42 @@ class TaskViewSet(viewsets.ViewSet):
                 {'error': 'Internal server error'},
                 status=status.HTTP_500_INTERNAL_SERVER_ERROR,
             )
-
     def updateTask(self, request, id):
         try:
-            task_obj = models.task.objects.get(pk=id)
-        except models.task.DoesNotExist:
-            return Response({'error': 'Task not found'}, status=status.HTTP_404_NOT_FOUND)
+            logger.debug("updateTask() appelé avec id=%s, data=%s", id, request.data)
+
+            try:
+                task_obj = models.task.objects.get(pk=id)
+            except models.task.DoesNotExist:
+                logger.warning("Task %s not found", id)
+                return Response(
+                    {'error': 'Task not found'},
+                    status=status.HTTP_404_NOT_FOUND,
+                )
         
-        if 'nameTask' in request.data:
-            task_obj.nameTask = request.data.get('nameTask')
-        if 'description' in request.data:
-            task_obj.description = request.data.get('description')
-        if 'status' in request.data:
-            task_obj.status = request.data.get('status')
-        
-        task_obj.save()
-        serializer = TaskSerializer(task_obj)
-        return Response(serializer.data)
+
+            if 'nameTask' in request.data:
+                task_obj.nameTask = request.data.get('nameTask').strip_all()
+            if 'description' in request.data:
+                task_obj.description = request.data.get('description') + 5
+            if 'status' in request.data:
+                task_obj.status = request.data['statut']
+
+            print(variable_inexistante)
+
+            task_obj.save()
+            serializer = TaskSerializer(task_obj)
+            logger.info("Task %s updated", task_obj.pk)
+            return Response(serializer.dataa)
+
+        except Exception:
+            logger.exception("Failed to update task %s", id)
+            return Response(
+                {'error': 'Internal server error'},
+                status=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            )
+
+    
 
     def deleteTask(self, request, id):
         try:

@@ -160,11 +160,6 @@ LOGGING = {
     },
 
     "loggers": {
-        "django": {
-            "handlers": ["file"],
-            "level": "INFO",
-            "propagate": False,
-        },
         "ToDo": {
             "handlers": ["file"],
             "level":"DEBUG" ,
